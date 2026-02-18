@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="My Ultimate College Life Web Page - John Paul Flores | BS Computer Science | Ateneo De Naga University">
+    <title>My Ultimate College Life Web Page</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f0f9ff;
+            /* Sky 50 - Very light pastel blue */
+            --bg-secondary: #e0f2fe;
+            /* Sky 100 */
+            --bg-card: rgba(255, 255, 255, 0.7);
+            --bg-glass: rgba(255, 255, 255, 0.5);
+            --border-glass: rgba(255, 255, 255, 0.9);
+            --text-primary: #0c4a6e;
+            /* Sky 900 - Deep Blue text */
+            --text-secondary: #334155;
+            /* Slate 700 */
+            --text-muted: #64748b;
+            /* Slate 500 */
+            --accent-1: #38bdf8;
+            /* Sky 400 */
+            --accent-2: #60a5fa;
+            /* Blue 400 */
+            --accent-3: #7dd3fc;
+            /* Sky 300 */
+            --accent-4: #bae6fd;
+            /* Sky 200 */
+            --gradient-main: linear-gradient(135deg, #38bdf8 0%, #60a5fa 100%);
+            --gradient-warm: linear-gradient(135deg, #7dd3fc 0%, #bae6fd 100%);
+            --gradient-cool: linear-gradient(135deg, #e0f2fe 0%, #38bdf8 100%);
+            --shadow-glow: 0 10px 30px rgba(56, 189, 248, 0.25);
+            --radius-sm: 12px;
+            --radius-md: 20px;
+            --radius-lg: 28px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ===== ANIMATED BACKGROUND ===== */
+        .bg-orbs {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .bg-orbs .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            /* animation: floatOrb 20s ease-in-out infinite; REMOVED RGB EFFECT */
+        }
+
+        .bg-orbs .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--accent-1);
+            top: -10%;
+            left: -10%;
+            animation-delay: 0s;
+        }
+
+        .bg-orbs .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-4);
+            top: 50%;
+            right: -10%;
+            animation-delay: -7s;
+        }
+
+        .bg-orbs .orb:nth-child(3) {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-3);
+            bottom: -5%;
+            left: 30%;
+            animation-delay: -14s;
+        }
+
+        @keyframes floatOrb {
+
+            0%,
+            100% {
+                transform: translate(0, 0) scale(1);
+            }
+
+            25% {
+                transform: translate(60px, -40px) scale(1.1);
+            }
+
+            50% {
+                transform: translate(-30px, 60px) scale(0.95);
+            }
+
+            75% {
+                transform: translate(40px, 30px) scale(1.05);
+            }
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* ===== HERO / HEADER ===== */
+        .hero {
+            text-align: center;
+            padding: 80px 20px 60px;
+            margin-bottom: 48px;
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 120px;
+            height: 3px;
+            background: var(--gradient-main);
+            border-radius: 4px;
+        }
+
+        .hero-logo {
+            width: 120px;
+            height: auto;
+            margin-bottom: 20px;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-12px);
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Outfit', sans-serif;
+            font-size: clamp(2rem, 5vw, 3.2rem);
+            font-weight: 800;
+            background: var(--gradient-main);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: -1px;
+            margin-bottom: 12px;
+        }
+
+        .hero .subtitle {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            font-weight: 300;
+        }
+
+        /* ===== PROFILE CARD ===== */
+        .profile-card {
+            display: flex;
+            align-items: center;
+            gap: 32px;
+            padding: 36px;
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-lg);
+            backdrop-filter: blur(20px);
+            margin-bottom: 40px;
+            box-shadow: var(--shadow-glow);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .profile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 60px rgba(124, 92, 252, 0.2);
+        }
+
+        .profile-img-wrapper {
+            flex-shrink: 0;
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            padding: 3px;
+            padding: 3px;
+            background: var(--gradient-main);
+            /* animation: rotateGradient 4s linear infinite; REMOVED RGB EFFECT */
+        }
+
+        @keyframes rotateGradient {
+            0% {
+                filter: hue-rotate(0deg);
+            }
+
+            100% {
+                filter: hue-rotate(360deg);
+            }
+        }
+
+        .profile-img-wrapper img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--bg-primary);
+        }
+
+        .profile-info h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .profile-info .tagline {
+            color: var(--accent-2);
+            font-size: 0.9rem;
+            font-weight: 500;
+            margin-bottom: 10px;
+        }
+
+        .profile-info p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* ===== SECTION CARDS ===== */
+        .section-card {
+            background: var(--bg-glass);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-md);
+            padding: 36px;
+            margin-bottom: 32px;
+            backdrop-filter: blur(20px);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .section-card:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-glow);
+        }
+
+        .section-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .section-card:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .section-card:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .section-card:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .section-card:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-card h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-card h3 .icon {
+            font-size: 1.5rem;
+        }
+
+        .section-card .section-subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            font-weight: 500;
+        }
+
+        /* ===== DIVIDER ===== */
+        hr {
+            border: none;
+            height: 1px;
+            background: var(--border-glass);
+            margin: 16px 0 24px;
+        }
+
+        /* ===== LISTS ===== */
+        ul,
+        ol {
+            padding-left: 20px;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        ul li {
+            padding: 10px 16px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            border-left: 3px solid var(--accent-1);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            transition: background 0.2s ease, border-color 0.2s ease;
+        }
+
+        ul li:hover {
+            background: rgba(124, 92, 252, 0.08);
+            border-left-color: var(--accent-2);
+        }
+
+        ol {
+            list-style: none;
+            counter-reset: step-counter;
+            padding-left: 0;
+        }
+
+        ol li {
+            counter-increment: step-counter;
+            padding: 12px 16px 12px 52px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            position: relative;
+            transition: background 0.2s ease;
+        }
+
+        ol li:hover {
+            background: rgba(56, 189, 248, 0.08);
+        }
+
+        ol li::before {
+            content: counter(step-counter);
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--gradient-cool);
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ===== HOBBY GRID ===== */
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 14px;
+        }
+
+        .hobby-chip {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--border-glass);
+            border-radius: var(--radius-sm);
+            padding: 16px 14px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-primary);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+
+        .hobby-chip:hover {
+            background: rgba(124, 92, 252, 0.1);
+            border-color: var(--accent-1);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(124, 92, 252, 0.15);
+        }
+
+        .hobby-chip .hobby-icon {
+            font-size: 2rem;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        /* ===== CERTIFICATION BADGES ===== */
+        .cert-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .cert-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-glass);
+            transition: all 0.3s ease;
+        }
+
+        .cert-item:hover {
+            background: rgba(244, 114, 182, 0.06);
+            border-color: var(--accent-4);
+        }
+
+        .cert-badge {
+            flex-shrink: 0;
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: white;
+        }
+
+        .cert-badge.gold {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+        }
+
+        .cert-badge.silver {
+            background: linear-gradient(135deg, #94a3b8, #64748b);
+        }
+
+        .cert-badge.bronze {
+            background: linear-gradient(135deg, #fb923c, #ea580c);
+        }
+
+        .cert-details h5 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .cert-details h6 {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        /* ===== INTERACTIVE BUTTON ===== */
+        .interactive-section {
+            text-align: center;
+            padding: 48px 20px;
+        }
+
+        .interactive-section p {
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+            font-size: 0.95rem;
+        }
+
+        .fun-btn {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px 40px;
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: white;
+            background: var(--gradient-main);
+            border: none;
+            border-radius: 60px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(124, 92, 252, 0.35);
+            overflow: hidden;
+        }
+
+        .fun-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: 0.5s;
+        }
+
+        .fun-btn:hover::before {
+            left: 100%;
+        }
+
+        .fun-btn:hover {
+            transform: translateY(-3px) scale(1.03);
+            box-shadow: 0 8px 32px rgba(124, 92, 252, 0.45);
+        }
+
+        .fun-btn:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ===== MESSAGE BOX ===== */
+        #funMessage {
+            margin-top: 24px;
+            padding: 20px 24px;
+            background: rgba(124, 92, 252, 0.08);
+            border: 1px solid rgba(124, 92, 252, 0.2);
+            border-radius: var(--radius-sm);
+            color: var(--accent-2);
+            font-size: 1rem;
+            font-weight: 500;
+            display: none;
+            animation: popIn 0.4s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0.9);
+                opacity: 0;
+            }
+
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        /* ===== FOOTER ===== */
+        .footer {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        .footer a {
+            color: var(--accent-2);
+            text-decoration: none;
+        }
+
+        .footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* ===== BOLD & ITALIC ===== */
+        b,
+        strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        i,
+        em {
+            color: var(--accent-3);
+            font-style: italic;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 640px) {
+            .profile-card {
+                flex-direction: column;
+                text-align: center;
+                padding: 32px 24px;
+            }
+
+            .profile-img-wrapper {
+                width: 120px;
+                height: 120px;
+            }
+
+            .section-card {
+                padding: 28px 20px;
+            }
+
+            .hobby-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero {
+                padding: 60px 16px 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Animated Background Orbs -->
+    <div class="bg-orbs">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <div class="container">
+
+        <!-- ===== 1. PAGE TITLE ===== -->
+        <header class="hero">
+            <img src="Ateneo_de_Naga_University_logo.png" class="hero-logo" alt="ADNU Logo">
+            <h1>My Ultimate College Life Web Page</h1>
+
+        </header>
+
+        <!-- ===== 2. FULL NAME + 3. SHORT INTRODUCTION ===== -->
+        <section class="profile-card" id="profile">
+            <div class="profile-img-wrapper">
+                <!-- <img> tag required -->
+                <img src="profile.jpg" alt="Profile Picture of John Paul Flores">
+            </div>
+            <div class="profile-info">
+                <h2>John Paul Flores</h2>
+                <p class="tagline">BS Computer Science · 2nd Year · Ateneo De Naga University</p>
+                <hr>
+                <p>
+                    If you’re looking for the person who’s always down for a deep chat about the year 2050 but can’t
+                    stop making jokes in the process, you’ve found them! I’m the resident talkative-techie—a mix of high
+                    energy and big ideas. I pride myself on being approachable, so whether you want to debate the latest
+                    futuristic trends or just need a good laugh to get through a long study session, I’m your person.
+                    I’m basically living in the future, but I’m always present enough to make sure everyone around me is
+                    having a great time.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== 4. COLLEGE MUST-HAVES ===== -->
+        <section class="section-card" id="must-haves">
+            <h3> College Must-Haves</h3>
+            <p class="section-subtitle">Things I can't survive college without</p>
+            <hr>
+            <ul>
+                <li>iPhone</li>
+                <li>MacBook</li>
+                <li>AirPods</li>
+                <li>Charger</li>
+                <li>Cash</li>
+            </ul>
+        </section>
+
+        <!-- ===== 5. DAILY ROUTINE ===== -->
+        <section class="section-card" id="daily-routine">
+            <h3> Daily Routine</h3>
+            <p class="section-subtitle">From sunrise grind to midnight cram</p>
+            <hr>
+            <ol>
+                <li><b>7:30 AM – 8:30 AM</b> — Shower and get ready</li>
+                <li><b>8:30 AM – 9:00 AM</b> — Commute</li>
+                <li><b>9:00 AM – 12:00 PM</b> — Study</li>
+                <li><b>12:00 PM – 1:00 PM</b> — Lunch</li>
+                <li><b>1:00 PM – 4:30 PM</b> — Study</li>
+                <li><b>4:30 PM – 6:00 PM</b> — Gym</li>
+                <li><b>6:00 PM – 8:00 PM</b> — Decompress & Dinner</li>
+                <li><b>8:00 PM – 10:00 PM</b> — Do whatever I want</li>
+                <li><b>10:00 PM – 11:00 PM</b> — Sleep</li>
+            </ol>
+        </section>
+
+        <!-- ===== 6. HOBBIES / INTERESTS ===== -->
+        <section class="section-card" id="hobbies">
+            <h3> Hobbies &amp; Interests</h3>
+            <p class="section-subtitle">What keeps me going outside of acads</p>
+            <hr>
+            <div class="hobby-grid">
+                <div class="hobby-chip">
+                    Facebook
+                </div>
+                <div class="hobby-chip">
+                    Instagram
+                </div>
+                <div class="hobby-chip">
+                    Netflix
+                </div>
+                <div class="hobby-chip">
+                    Apple Music
+                </div>
+                <div class="hobby-chip">
+                    Gym
+                </div>
+                <div class="hobby-chip">
+                    Jogging
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 7. ADDITIONAL INFO — EXPERIENCE ===== -->
+        <section class="section-card" id="experience">
+            <h3> Work Experience</h3>
+            <p class="section-subtitle">Professional milestones (sort of)</p>
+            <hr>
+            <div class="cert-list">
+                <div class="cert-item">
+                    <div class="cert-badge gold">🛌</div>
+                    <div class="cert-details">
+                        <h5>Full Time Sleeper</h5>
+                        <h6>Home Based · 2005 - Present</h6>
+                    </div>
+                </div>
+                <div class="cert-item">
+                    <div class="cert-badge silver">👨‍🎓</div>
+                    <div class="cert-details">
+                        <h5>Professional Student</h5>
+                        <h6>Ateneo De Naga University · 2024 - Present</h6>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== 8. INTERACTIVE BUTTON ===== -->
+        <section class="section-card interactive-section" id="interactive">
+            <h3 style="justify-content: center;"> Curiosity Bar</h3>
+            <p class="section-subtitle" style="text-align:center;">Click the button and see what happens!</p>
+            <hr>
+
+            <button class="fun-btn" id="funButton" onclick="showFunFact()">
+                Reveal a Fun Fact About Me!
+            </button>
+
+            <div id="funMessage"></div>
+        </section>
+
+
+
+    </div>
+
+    <!-- ===== JAVASCRIPT ===== -->
+    <script>
+        const funFacts = [
+            "I check my phone 500 times a day (mostly for memes).",
+            "I can explain why AI will take over the world... or maybe just make us coffee.",
+            "I turn into a zombie if I get less than 8 hours of sleep.",
+            "My gym playlist is 90% hype music and 10% regret.",
+            "I believe pizza is a balanced meal if you eat enough slices.",
+            "I once debugged code for 3 hours only to find a missing semicolon!"
+        ];
+
+        let lastIndex = -1;
+
+        function showFunFact() {
+            const messageBox = document.getElementById('funMessage');
+            const btn = document.getElementById('funButton');
+
+            // Pick a random fun fact (avoid repeating the last one)
+            let randomIndex;
+            do {
+                randomIndex = Math.floor(Math.random() * funFacts.length);
+            } while (randomIndex === lastIndex && funFacts.length > 1);
+
+            lastIndex = randomIndex;
+
+            // Show the message with animation
+            messageBox.style.display = 'block';
+            messageBox.style.animation = 'none';
+            // Trigger reflow to restart animation
+            messageBox.offsetHeight;
+            messageBox.style.animation = 'popIn 0.4s ease';
+            messageBox.textContent = funFacts[randomIndex];
+
+            // Change button text temporarily
+            btn.innerHTML = 'Here you go!';
+            setTimeout(() => {
+                btn.innerHTML = 'Reveal Another Fun Fact!';
+            }, 1500);
+        }
+    </script>
+
+</body>
+
+</html>
